@@ -1,1 +1,5 @@
 variable "subnets" {}
+
+variable "bastions" {
+  
+}

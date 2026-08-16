@@ -14,12 +14,14 @@ module "subnet" {
   depends_on = [module.vnet]
   source     = "../../Modules/azurerm_subnet"
   subnets    = var.subnets
+  bastions = var.bastions
 }
 
 module "public_ip" {
   depends_on = [module.resource_group]
   source     = "../../Modules/azurerm_public_ip"
   pips       = var.pips
+  pips_new = var.pips_new
 }
 
 module "nic" {

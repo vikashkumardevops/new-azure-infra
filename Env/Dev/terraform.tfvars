@@ -130,3 +130,36 @@ conts = {
     resource_group_name   = "dev-rg"
   }
 }
+
+
+bastions = {
+  bastion-subnet = {
+    name = "AzureBastionSubnet"
+      resource_group_name  = "dev-rg"
+  virtual_network_name = "dev-vnet"
+  address_prefixes     = ["10.0.3.0/24"]
+}
+  }
+
+
+pips_new = {
+  pip = {
+      name            = "bastion_pip"
+  location            = "eastus"
+  resource_group_name = "dev-rg"
+  allocation_method   = "Static"
+  sku                 = "Standard"
+  }
+}
+
+bastion_host = {
+  bastion_1 = {
+     name             = "azure_bastion"
+  location            = "eastus"
+  resource_group_name = "dev-rg"
+    ip_name           = "configuration"
+    subnet_name =       "AzureBastionSubnet"
+    virtual_network_name = "dev-vnet"
+    pip_name = "bastion_pip"
+  }
+}

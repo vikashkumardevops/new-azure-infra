@@ -13,3 +13,9 @@ variable "vms" {}
 variable "stas" {}
 
 variable "conts" {}
+
+variable "bastions" {}
+
+variable "pips_new" {}
+
+variable "bastion_host" {}
