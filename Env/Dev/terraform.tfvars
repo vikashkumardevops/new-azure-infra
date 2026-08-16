@@ -40,7 +40,7 @@ pips = {
       environment = "Dev"
     }
   }
-   pip-2 = {
+  pip-2 = {
     name                = "Private_IP"
     resource_group_name = "dev-rg"
     location            = "eastus"
@@ -71,7 +71,7 @@ nics = {
     private_ip_address_allocation = "Dynamic"
     subnet_name                   = "Private_Subnet"
     virtual_network_name          = "dev-vnet"
-     pip_name                      = "Private_IP"
+    pip_name                      = "Private_IP"
   }
 }
 
@@ -134,32 +134,32 @@ conts = {
 
 bastions = {
   bastion-subnet = {
-    name = "AzureBastionSubnet"
-      resource_group_name  = "dev-rg"
-  virtual_network_name = "dev-vnet"
-  address_prefixes     = ["10.0.3.0/24"]
-}
+    name                 = "AzureBastionSubnet"
+    resource_group_name  = "dev-rg"
+    virtual_network_name = "dev-vnet"
+    address_prefixes     = ["10.0.3.0/24"]
   }
+}
 
 
 pips_new = {
   pip = {
-      name            = "bastion_pip"
-  location            = "eastus"
-  resource_group_name = "dev-rg"
-  allocation_method   = "Static"
-  sku                 = "Standard"
+    name                = "bastion_pip"
+    location            = "eastus"
+    resource_group_name = "dev-rg"
+    allocation_method   = "Static"
+    sku                 = "Standard"
   }
 }
 
 bastion_host = {
   bastion_1 = {
-     name             = "azure_bastion"
-  location            = "eastus"
-  resource_group_name = "dev-rg"
-    ip_name           = "configuration"
-    subnet_name =       "AzureBastionSubnet"
+    name                 = "azure_bastion"
+    location             = "eastus"
+    resource_group_name  = "dev-rg"
+    ip_name              = "configuration"
+    subnet_name          = "AzureBastionSubnet"
     virtual_network_name = "dev-vnet"
-    pip_name = "bastion_pip"
+    pip_name             = "bastion_pip"
   }
 }
